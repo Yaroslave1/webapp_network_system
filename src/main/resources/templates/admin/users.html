@@ -50,7 +50,8 @@
         <h2>Пользователи системы</h2>
         <a th:href="@{/admin/users/add}" class="btn">+ Добавить пользователя</a>
     </div>
-
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
     <table>
         <thead>
         <tr>
@@ -68,10 +69,19 @@
                 <span th:each="r : ${u.roles}" th:text="${r} + ' '"></span>
             </td>
             <td>
-                <a th:href="@{/admin/users/edit/{id}(id=${u.id})}" class="btn">Редактировать</a>
-                <form th:action="@{/admin/users/delete/{id}(id=${u.id})}" method="post" style="display:inline;">
-                    <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить пользователя?')">Удалить</button>
+                <a th:href="@{/admin/users/edit/{id}(id=${u.id})}" class="btn"
+                   th:if="${u.username != #authentication.name}">
+                    <i class="fa-solid fa-pen-to-square"></i> Редактировать
+                </a>
+                <form th:action="@{/admin/users/delete/{id}(id=${u.id})}" method="post" class="m-0"
+                      th:if="${u.username != #authentication.name}">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить?')">
+                        <i class="fa-solid fa-trash-can"></i> Удалить
+                    </button>
                 </form>
+                <span th:if="${u.username == #authentication.name}" class="text-muted small fw-bold">
+                <i class="fa-solid fa-desktop me-1"></i> Текущая сессия
+                </span>
             </td>
         </tr>
         </tbody>
