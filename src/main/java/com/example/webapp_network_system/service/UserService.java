@@ -20,11 +20,17 @@ public class UserService {
         return userRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Пользователь не найден"));
     }
     public void createUser(User user) {
+        if (userRepository.existsByUsername(user.getUsername())) {
+            throw new IllegalArgumentException("Пользователь с таким логином уже существует!");
+        }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.getRoles().add(Role.ROLE_USER);
         userRepository.save(user);
     }
     public void updateUser(User user) {
+        User existingByUsername = userRepository.findByUsername(user.getUsername());
+        if (existingByUsername != null && !existingByUsername.getId().equals(user.getId())) {
+            throw new IllegalArgumentException("Этот логин уже занят другим пользователем!");
+        }
         if (user.getPassword() != null && !user.getPassword().isEmpty()) {
             user.setPassword(passwordEncoder.encode(user.getPassword()));
         }

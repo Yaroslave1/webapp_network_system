@@ -34,13 +34,19 @@ public class AdminUserController {
     }
 
     @PostMapping("/save")
-    public String saveUser(@ModelAttribute User user) {
-        if (user.getId() == null) {
-            userService.createUser(user);
-        } else {
-            userService.updateUser(user);
+    public String saveUser(@ModelAttribute User user, Model model) {
+        try {
+            if (user.getId() == null) {
+                userService.createUser(user);
+            } else {
+                userService.updateUser(user);
+            }
+            return "redirect:/admin/users";
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("roles", Role.values());
+            return "admin/user-form";
         }
-        return "redirect:/admin/users";
     }
 
     @PostMapping("/delete/{id}")
