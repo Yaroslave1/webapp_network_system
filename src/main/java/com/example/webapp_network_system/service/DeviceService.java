@@ -19,7 +19,7 @@ public class DeviceService {
     }
     public void saveDevice(Device device) {
         if (device.getId() == null && deviceRepository.existsBySerialNumber(device.getSerialNumber())) {
-            throw new IllegalArgumentException("Устройства с таким серийным номером не существует");
+            throw new IllegalArgumentException("Устройство с таким серийным номером уже существует");
         }
         deviceRepository.save(device);
     }

@@ -187,8 +187,8 @@
 
       <div class="form-group">
         <label for="locationId">Расположение (Локация)</label>
-        <select id="locationId" name="location.id">
-          <option value="">-- Не выбрано --</option>
+        <select id="locationId" name="location.id" required>
+          <option value="" disabled th:selected="${device.location == null}">Выбрать локацию</option>
           <option th:each="loc : ${locations}"
                   th:value="${loc.id}"
                   th:text="${loc.name}"
