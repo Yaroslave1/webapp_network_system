@@ -1,7 +1,6 @@
 package com.example.webapp_network_system.controller;
 
 import com.example.webapp_network_system.entity.Device;
-import com.example.webapp_network_system.repository.LocationRepository;
 import com.example.webapp_network_system.service.DeviceService;
 import com.example.webapp_network_system.service.LocationService;
 import lombok.RequiredArgsConstructor;
@@ -33,9 +32,17 @@ public class AdminDeviceController {
         return "admin/device-form";
     }
     @PostMapping("/save")
-    public String saveDevice(@ModelAttribute Device device) {
-        deviceService.saveDevice(device);
-        return "redirect:/admin/devices";
+    public String saveDevice(@ModelAttribute Device device, Model model) {
+        try {
+            deviceService.saveDevice(device);
+            return "redirect:/admin/devices";
+        }
+        catch (IllegalArgumentException e) {
+
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("locations", locationService.getLocations());
+            return "admin/device-form";
+        }
     }
     @PostMapping("/delete/{id}")
     public String deleteDevice(@PathVariable Long id) {
